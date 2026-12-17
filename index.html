@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>॥ ઉપનયન સંસ્કાર (યજ્ઞોપવીત) ॥ - ચિ. રિષભ તથા ચિ. નિશાંત</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Gujarati -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Theme Variables: Royal Maroon & Gold */
+        :root {
+            --maroon: #6B0F1A;
+            --maroon-dark: #4A0404;
+            --gold: #D4AF37;
+            --gold-light: #F9E29C;
+            --gold-dark: #AA7C11;
+            --cream: #FFF8E7;
+            --cream-dark: #F7EBD3;
+        }
+
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background-color: #2B0404;
+            color: #3E1216;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .font-serif-gu {
+            font-family: 'Noto Serif Gujarati', serif;
+        }
+
+        /* =========================================================
+           PURE CSS CHECKBOX HACK FOR 100% RELIABLE OPEN BUTTON
+           ========================================================= */
+        #open-invite-toggle {
+            display: none;
+        }
+
+        #curtain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #6B0F1A 0%, #4A0404 60%, #260202 100%);
+            transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out, visibility 0.9s ease-in-out;
+            pointer-events: auto;
+        }
+
+        #curtain-overlay::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(212, 175, 55, 0.05) 0px,
+                rgba(212, 175, 55, 0.05) 2px,
+                transparent 2px,
+                transparent 28px
+            );
+            pointer-events: none;
+        }
+
+        #open-btn {
+            cursor: pointer;
+            position: relative;
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #D4AF37 0%, #F9E29C 50%, #AA7C11 100%);
+            color: #4A0404;
+            border: 2px solid #FFF8E7;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+            animation: pulse-gold 2s infinite;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(249, 226, 156, 0.65);
+        }
+
+        #open-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* When checkbox is checked, hide curtain and reveal main content */
+        #open-invite-toggle:checked ~ #curtain-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-100%);
+            visibility: hidden;
+        }
+
+        #main-content {
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out 0.2s;
+        }
+
+        #open-invite-toggle:checked ~ #main-content {
+            opacity: 1;
+            display: flex;
+        }
+
+        /* Floating Petals Canvas - NEVER blocks clicks */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none !important;
+            z-index: 40;
+        }
+
+        /* Paper Background Texture */
+        .paper-bg {
+            background-color: var(--cream);
+            background-image:
+                radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 0),
+                radial-gradient(rgba(107, 15, 26, 0.04) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Royal Double Gold Border */
+        .royal-frame {
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 0 4px var(--cream), 0 0 0 6px var(--gold-dark), 0 18px 40px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Animated Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(to right, #D4AF37, #F9E29C, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 16px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Custom Lotus Divider */
+        .lotus-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .lotus-divider::before,
+        .lotus-divider::after {
+            content: '';
+            height: 1.5px;
+            flex: 1;
+            max-width: 85px;
+            background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+        }
+
+        /* Photo Gallery Distinct Styles */
+        .temple-arch-frame {
+            border-radius: 50% 50% 14px 14px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--gold-dark), 0 8px 20px rgba(107, 15, 26, 0.25);
+            overflow: hidden;
+            background: var(--cream-dark);
+            transition: transform 0.35s ease;
+        }
+        .temple-arch-frame:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 10px 10px 18px 10px;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(74, 4, 4, 0.22);
+            transform: rotate(-1.5deg);
+            transition: transform 0.35s ease;
+            position: relative;
+        }
+        .polaroid-card:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        .gold-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 80px;
+            height: 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.9), rgba(249, 226, 156, 0.95), rgba(170, 124, 17, 0.9));
+            border-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+        }
+
+        .museum-royal-frame {
+            padding: 8px;
+            background: linear-gradient(145deg, #4A0404, #6B0F1A);
+            border: 3px solid var(--gold);
+            border-radius: 16px;
+            box-shadow: inset 0 0 0 2px var(--gold-light), 0 12px 28px rgba(74, 4, 4, 0.35);
+            position: relative;
+            transition: transform 0.35s ease;
+        }
+        .museum-royal-frame:hover {
+            transform: scale(1.02);
+        }
+
+        /* Thematic Event Card Backgrounds */
+        .event-sanj {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 55%, #FFCC80 100%);
+            border: 2px solid #E65100;
+        }
+        .event-mandap {
+            background: linear-gradient(135deg, #FFFDE7 0%, #FFF59D 55%, #FFE082 100%);
+            border: 2px solid #F9A825;
+        }
+        .event-mameru {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 215, 0, 0.22) 2px, transparent 3px),
+                radial-gradient(circle at 78% 68%, rgba(255, 215, 0, 0.22) 2px, transparent 3px),
+                linear-gradient(135deg, #7B0A1B 0%, #9E1128 50%, #5C0613 100%);
+            background-size: 28px 28px, 34px 34px, 100% 100%;
+            border: 2px solid #F9E29C;
+            color: #FFF8E7;
+        }
+        .event-garba {
+            background:
+                radial-gradient(circle at 14% 20%, rgba(255, 235, 130, 0.75) 1.5px, transparent 2.5px),
+                radial-gradient(circle at 86% 24%, rgba(255, 235, 130, 0.65) 1.5px, transparent 2.5px),
+                radial-gradient(circle at 42% 82%, rgba(255, 235, 130, 0.55) 1.2px, transparent 2.2px),
+                linear-gradient(135deg, #1E0E3B 0%, #3A1563 50%, #140829 100%);
+            border: 2px solid #FFD700;
+            color: #FFF8E7;
+        }
+        .event-yagna {
+            background: linear-gradient(135deg, #FFF8E7 0%, #F7EBD3 55%, #EED6A7 100%);
+            border: 2px solid #AA7C11;
+        }
+        .event-kashi {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFCCBC 50%, #FFAB91 100%);
+            border: 2px solid #BF360C;
+        }
+        .event-bhojan {
+            background: linear-gradient(135deg, #5C0A14 0%, #7A101E 50%, #4A0404 100%);
+            border: 2px solid #D4AF37;
+            color: #FFF8E7;
+        }
+
+        /* Lightbox Modal */
+        #lightbox-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        #lightbox-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#6B0F1A] selection:text-[#F9E29C]">
+
+    <!-- Pure CSS Checkbox Toggle (MUST be sibling before #curtain-overlay and #main-content) -->
+    <input type="checkbox" id="open-invite-toggle" class="hidden" aria-label="આમંત્રણ ખોલો" />
+
+    <!-- Floating Flower Petals Canvas (pointer-events: none) -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- =========================================================
+         CURTAIN / OPENING SCREEN OVERLAY
+         ========================================================= -->
+    <div id="curtain-overlay">
+        <div class="text-center px-5 w-full max-w-sm relative z-10">
+            <div class="bg-[#4A0404]/95 border-2 border-[#D4AF37] rounded-3xl p-7 shadow-2xl">
+                <!-- Sacred Shloka -->
+                <p class="text-[#F9E29C] text-sm font-semibold tracking-wide mb-3">॥ શ્રી ગણેશાય નમઃ ॥</p>
+
+                <!-- Ganesha Photo in Circular Frame -->
+                <div class="w-28 h-28 mx-auto mb-4 rounded-full border-2 border-[#D4AF37] bg-[#6B0F1A] overflow-hidden shadow-lg pointer-events-none">
+                    <img src="https://drive.google.com/thumbnail?id=1JiN18e4ivc33cEHE95tbiQknmWGRtL0o&sz=w1000" alt="શ્રી ગણેશજી" class="w-full h-full object-cover" onerror="applySvgFallback(this, 'શ્રી ગણેશજી')">
+                </div>
+
+                <h1 class="font-serif-gu text-2xl sm:text-3xl font-bold gold-text mb-2 leading-snug">
+                    ॥ ઉપનયન સંસ્કાર ॥
+                </h1>
+                <p class="text-[#F9E29C] text-base font-semibold mb-1">ચિ. રિષભ તથા ચિ. નિશાંત</p>
+                <p class="text-[#D4AF37] text-xs mb-6">મહેતા પરિવાર • સાવરકુંડલા • તા. ૨૫/૦૨/૨૦૨૭</p>
+
+                <!-- 100% Reliable Pure CSS Label Button -->
+                <label for="open-invite-toggle" id="open-btn" class="w-full py-3.5 px-6 rounded-full font-serif-gu font-bold text-lg select-none">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>આમંત્રણ ખોલો</span>
+                </label>
+
+                <p class="text-[#F9E29C]/70 text-[11px] mt-4">બટન પર સ્પર્શ કરીને શુભ કંકોત્રી નિહાળો</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN E-KANKOTRI CONTENT
+         ========================================================= -->
+    <main id="main-content" class="min-h-screen py-6 px-3 sm:px-6 flex flex-col items-center justify-center">
+        <article class="w-full max-w-[460px] paper-bg royal-frame rounded-3xl overflow-hidden relative pb-8">
+
+            <!-- Top Header Banner -->
+            <header class="w-full bg-gradient-to-b from-[#6B0F1A] to-[#4A0404] pt-4 pb-5 px-4 text-center relative border-b-4 border-[#D4AF37]">
+                <!-- Top Sacred Shlokas -->
+                <div class="flex flex-wrap items-center justify-between text-[11px] sm:text-xs text-[#F9E29C] font-medium mb-3 gap-1">
+                    <span>॥ શ્રી ચામુંડા માં ॥</span>
+                    <span class="font-bold text-[#FFD700] text-xs sm:text-sm">॥ શ્રી ગણેશાય નમઃ ॥</span>
+                    <span>॥ શ્રી કષ્ટભંજન દેવ ॥</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="font-serif-gu text-2xl sm:text-3xl font-extrabold gold-text tracking-wide mb-1">
+                    ॥ ઉપનયન સંસ્કાર (યજ્ઞોપવીત) ॥
+                </h1>
+                <p class="text-[#F9E29C] text-sm font-medium">સહર્ષ નિમંત્રણ</p>
+            </header>
+
+            <!-- Live Countdown Timer -->
+            <section class="px-4 -mt-3 relative z-10">
+                <div class="bg-[#4A0404] border-2 border-[#D4AF37] rounded-2xl p-3 text-center shadow-lg">
+                    <p class="text-[#F9E29C] text-[11px] font-medium mb-2">શુભ પ્રસંગને બાકી સમય (તા. ૨૫/૦૨/૨૦૨૭)</p>
+                    <div class="grid grid-cols-4 gap-2 text-[#FFF8E7]">
+                        <div class="bg-[#6B0F1A] rounded-xl py-1.5 border border-[#D4AF37]/50">
+                            <div id="cd-days" class="text-lg font-bold text-[#F9E29C]">00</div>
+                            <div class="text-[10px]">દિવસ</div>
+                        </div>
+                        <div class="bg-[#6B0F1A] rounded-xl py-1.5 border border-[#D4AF37]/50">
+                            <div id="cd-hours" class="text-lg font-bold text-[#F9E29C]">00</div>
+                            <div class="text-[10px]">કલાક</div>
+                        </div>
+                        <div class="bg-[#6B0F1A] rounded-xl py-1.5 border border-[#D4AF37]/50">
+                            <div id="cd-minutes" class="text-lg font-bold text-[#F9E29C]">00</div>
+                            <div class="text-[10px]">મિનિટ</div>
+                        </div>
+                        <div class="bg-[#6B0F1A] rounded-xl py-1.5 border border-[#D4AF37]/50">
+                            <div id="cd-seconds" class="text-lg font-bold text-[#F9E29C]">00</div>
+                            <div class="text-[10px]">સેકન્ડ</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Welcome & Invocation -->
+            <section class="px-5 pt-6 pb-3 text-center">
+                <h2 class="font-serif-gu text-2xl font-bold text-[#6B0F1A] mb-2">સ્નેહી સ્વજન શ્રી,</h2>
+                <p class="text-[14px] sm:text-[15px] leading-relaxed text-[#4A0404] font-medium">
+                    સહર્ષ ખુશાલી સાથે જણાવવાનું કે અમારા કુળદેવી<br>
+                    <strong class="text-[#6B0F1A]">શ્રી ચામુંડા માતાજી</strong> તથા <strong class="text-[#6B0F1A]">દેવાધિદેવ મહાદેવજી</strong>ની અસીમ કૃપાથી...
+                </p>
+            </section>
+
+            <div class="lotus-divider px-8 my-2 text-[#D4AF37]">
+                <i class="fa-solid fa-spa text-lg"></i>
+            </div>
+
+            <!-- Parents & Batuks Section -->
+            <section class="px-5 py-3 text-center">
+                <div class="space-y-4">
+                    <!-- Chi. Rishabh -->
+                    <div class="bg-[#FFFDF5] border border-[#D4AF37]/70 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1.5 h-full bg-[#6B0F1A]"></div>
+                        <p class="text-xs sm:text-sm text-[#6B0F1A] font-medium mb-1">
+                            અ.સૌ. નેહલબેન તથા કુલદીપભાઈ મુકેશભાઈ મહેતાના સુપુત્ર
+                        </p>
+                        <h3 class="font-serif-gu text-3xl font-extrabold text-[#6B0F1A]">ચિ. રિષભ</h3>
+                    </div>
+
+                    <div class="font-serif-gu text-lg font-bold text-[#AA7C11]">તથા</div>
+
+                    <!-- Chi. Nishant -->
+                    <div class="bg-[#FFFDF5] border border-[#D4AF37]/70 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-1.5 h-full bg-[#6B0F1A]"></div>
+                        <p class="text-xs sm:text-sm text-[#6B0F1A] font-medium mb-1">
+                            અ.સૌ. આશાબેન તથા રાજદીપભાઈ મુકેશભાઈ મહેતાના સુપુત્ર
+                        </p>
+                        <h3 class="font-serif-gu text-3xl font-extrabold text-[#6B0F1A]">ચિ. નિશાંત</h3>
+                    </div>
+                </div>
+
+                <p class="mt-5 text-[14px] sm:text-[15px] leading-relaxed text-[#4A0404] font-semibold">
+                    ના યજ્ઞોપવીત (જનોઈ) સંસ્કાર પ્રસંગે તથા <span class="text-[#6B0F1A] font-bold">“ભોજન સમારંભ”</span> માં સહકુટુંબ પધારી બંને બટુકોને આશીર્વાદ આપવા અમારું ભાવભર્યું હાર્દિક આમંત્રણ છે.
+                </p>
+            </section>
+
+            <!-- Fixed Photo Gallery Section (Google Drive Direct Links) -->
+            <section class="px-5 py-5">
+                <div class="lotus-divider mb-2 text-[#D4AF37]">
+                    <span class="font-serif-gu text-xl font-bold text-[#6B0F1A]">બાળકોની યાદગાર ઝલક</span>
+                </div>
+                <p class="text-center text-xs text-[#AA7C11] font-medium mb-5">
+                    મોટું જોવા માટે કોઈપણ ફોટા પર ક્લિક કરો
+                </p>
+
+                <!-- Style 1: Temple Arch Frames -->
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="text-center cursor-pointer" onclick="openLightbox('photo-1', 'ચિ. રિષભ — યજ્ઞોપવીત લુક')">
+                        <div class="temple-arch-frame aspect-[3/4]">
+                            <img id="photo-1" src="https://drive.google.com/thumbnail?id=15-ztzyoJ-WAfTSBhrCqVtuMHrPkgp4t9&sz=w1000" alt="ચિ. રિષભ" class="w-full h-full object-cover object-top" onerror="applySvgFallback(this, 'ચિ. રિષભ')">
+                        </div>
+                        <p class="font-serif-gu text-sm font-bold text-[#6B0F1A] mt-2">ચિ. રિષભ</p>
+                        <p class="text-[11px] text-[#AA7C11] font-medium">યજ્ઞોપવીત લુક</p>
+                    </div>
+
+                    <div class="text-center cursor-pointer" onclick="openLightbox('photo-2', 'ચિ. નિશાંત — યજ્ઞોપવીત લુક')">
+                        <div class="temple-arch-frame aspect-[3/4]">
+                            <img id="photo-2" src="https://drive.google.com/thumbnail?id=1ZfhZfeuxIo4-C5HM4h-M08BlGwU-5U8n&sz=w1000" alt="ચિ. નિશાંત" class="w-full h-full object-cover object-top" onerror="applySvgFallback(this, 'ચિ. નિશાંત')">
+                        </div>
+                        <p class="font-serif-gu text-sm font-bold text-[#6B0F1A] mt-2">ચિ. નિશાંત</p>
+                        <p class="text-[11px] text-[#AA7C11] font-medium">યજ્ઞોપવીત લુક</p>
+                    </div>
+                </div>
+
+                <!-- Style 2: Polaroid Card Style -->
+                <div class="px-2 mb-9 cursor-pointer" onclick="openLightbox('photo-3', 'પરંપરાગત અંદાજમાં')">
+                    <div class="polaroid-card max-w-[320px] mx-auto">
+                        <div class="gold-tape"></div>
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded bg-[#F7EBD3]">
+                            <img id="photo-3" src="https://drive.google.com/thumbnail?id=1Mh6F3S0Y9PtG6suknwTBppk2pbDSGyUf&sz=w1000" alt="પરંપરાગત અંદાજમાં" class="w-full h-full object-cover object-top" onerror="applySvgFallback(this, 'પરંપરાગત અંદાજમાં')">
+                        </div>
+                        <div class="pt-3 text-center">
+                            <p class="font-serif-gu text-lg font-bold text-[#6B0F1A]">પરંપરાગત અંદાજમાં</p>
+                            <p class="text-[11px] text-[#AA7C11] font-medium">ચિ. રિષભ &amp; ચિ. નિશાંત</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Style 3: Golden Double-Border Portrait Style -->
+                <div class="px-1 mb-4 cursor-pointer" onclick="openLightbox('photo-4', 'રોયલ અંદાજ — શુભ પ્રસંગ')">
+                    <div class="museum-royal-frame max-w-[340px] mx-auto">
+                        <div class="overflow-hidden rounded-lg border-2 border-[#D4AF37]/80 aspect-[4/5] bg-[#3D050B]">
+                            <img id="photo-4" src="https://drive.google.com/thumbnail?id=1IBOanaaTes5luS_eA2xxj1QVQ_KzTOMh&sz=w1000" alt="રોયલ અંદાજ" class="w-full h-full object-cover object-top" onerror="applySvgFallback(this, 'રોયલ અંદાજ')">
+                        </div>
+                        <div class="pt-3 pb-1 text-center">
+                            <p class="font-serif-gu text-base sm:text-lg font-bold gold-text">રોયલ અંદાજ — શુભ પ્રસંગ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Thematic Events Schedule -->
+            <section class="px-5 py-4">
+                <div class="lotus-divider mb-4 text-[#D4AF37]">
+                    <span class="font-serif-gu text-xl font-bold text-[#6B0F1A]">શુભ પ્રસંગો</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <!-- 1. સાંજીના ગીત -->
+                    <div class="event-sanj rounded-2xl p-4 text-center shadow-md">
+                        <div class="inline-block px-4 py-1 rounded-full bg-[#BF360C] text-[#FFF8E7] font-serif-gu font-bold text-base mb-2 shadow">
+                            <i class="fa-solid fa-music text-xs mr-1.5 text-[#FFD54F]"></i> સાંજીના ગીત
+                        </div>
+                        <div class="space-y-1 text-[#4E1603] font-medium text-sm">
+                            <p><i class="fa-regular fa-calendar-days text-[#BF360C] mr-1.5"></i> મંગળવાર, <strong>તા. ૨૩/૦૨/૨૦૨૭</strong></p>
+                            <p><i class="fa-regular fa-clock text-[#BF360C] mr-1.5"></i> સાંજે <strong>૪:૩૦</strong> કલાકે</p>
+                            <p class="text-[#8D2500] font-semibold text-xs pt-0.5"><i class="fa-solid fa-house text-[#BF360C] mr-1"></i> સ્થળ: અમારા નિવાસસ્થાને</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. મંડપ મુહૂર્ત -->
+                    <div class="event-mandap rounded-2xl p-4 text-center shadow-md">
+                        <div class="inline-block px-4 py-1 rounded-full bg-[#B76E00] text-[#FFFDE7] font-serif-gu font-bold text-base mb-2 shadow">
+                            <i class="fa-solid fa-torii-gate text-xs mr-1.5 text-[#FFF59D]"></i> મંડપ મુહૂર્ત
+                        </div>
+                        <div class="space-y-1 text-[#4A2C00] font-medium text-sm">
+                            <p><i class="fa-regular fa-calendar-days text-[#B76E00] mr-1.5"></i> બુધવાર, <strong>તા. ૨૪/૦૨/૨૦૨૭</strong></p>
+                            <p><i class="fa-regular fa-clock text-[#B76E00] mr-1.5"></i> સાંજે <strong>૪:૦૦</strong> કલાકે</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. મામેરું -->
+                    <div class="event-mameru rounded-2xl p-4 text-center shadow-lg relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F9E29C] to-[#D4AF37] text-[#4A0404] font-serif-gu font-bold text-base mb-2 shadow">
+                                <i class="fa-solid fa-gifts text-xs mr-1.5 text-[#7B0A1B]"></i> મામેરું
+                            </div>
+                            <div class="space-y-1 text-[#FFF8E7] font-medium text-sm">
+                                <p><i class="fa-regular fa-calendar-days text-[#FFD700] mr-1.5"></i> બુધવાર, <strong>તા. ૨૪/૦૨/૨૦૨૭</strong></p>
+                                <p><i class="fa-regular fa-clock text-[#FFD700] mr-1.5"></i> સાંજે <strong>૫:૦૦</strong> કલાકે</p>
+                                <p class="text-[#F9E29C] text-xs pt-0.5">કંકુ-હળદર અને ચૂંદડીના શુભ સથવારે</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. રાસ ગરબા -->
+                    <div class="event-garba rounded-2xl p-4 text-center shadow-lg relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-[#FFD700] via-[#FFF59D] to-[#FFA000] text-[#1E0E3B] font-serif-gu font-bold text-base mb-2 shadow">
+                                <i class="fa-solid fa-drum text-xs mr-1.5 text-[#3A1563]"></i> રાસ ગરબા
+                            </div>
+                            <div class="space-y-1 text-[#FFF8E7] font-medium text-sm">
+                                <p><i class="fa-regular fa-calendar-days text-[#FFD700] mr-1.5"></i> બુધવાર, <strong>તા. ૨૪/૦૨/૨૦૨૭</strong></p>
+                                <p><i class="fa-regular fa-clock text-[#FFD700] mr-1.5"></i> રાત્રે <strong>૯:૩૦</strong> કલાકે</p>
+                                <p class="text-[#F9E29C] text-xs pt-0.5">રાત્રિ દીવા અને દાંડિયા-રાસની રમઝટ સાથે</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. યજ્ઞોપવીત વિધિ -->
+                    <div class="event-yagna rounded-2xl p-4 text-center shadow-md">
+                        <div class="inline-block px-4 py-1 rounded-full bg-[#6B0F1A] text-[#F9E29C] font-serif-gu font-bold text-base mb-2 shadow">
+                            <i class="fa-solid fa-fire-flame-curved text-xs mr-1.5 text-[#FFD700]"></i> યજ્ઞોપવીત વિધિ
+                        </div>
+                        <div class="space-y-1 text-[#4A0404] font-medium text-sm">
+                            <p><i class="fa-regular fa-calendar-days text-[#AA7C11] mr-1.5"></i> ગુરુવાર, <strong>તા. ૨૫/૦૨/૨૦૨૭</strong></p>
+                            <p><i class="fa-regular fa-clock text-[#AA7C11] mr-1.5"></i> સવારે <strong>૮:૩૦ થી ૧૦:૩૦</strong> કલાકે</p>
+                        </div>
+                    </div>
+
+                    <!-- 6. કાશીયાત્રા -->
+                    <div class="event-kashi rounded-2xl p-4 text-center shadow-md">
+                        <div class="inline-block px-4 py-1 rounded-full bg-[#BF360C] text-[#FFF8E7] font-serif-gu font-bold text-base mb-2 shadow">
+                            <i class="fa-solid fa-umbrella text-xs mr-1.5 text-[#FFE082]"></i> કાશીયાત્રા
+                        </div>
+                        <div class="space-y-1 text-[#4E1603] font-medium text-sm">
+                            <p><i class="fa-regular fa-calendar-days text-[#BF360C] mr-1.5"></i> ગુરુવાર, <strong>તા. ૨૫/૦૨/૨૦૨૭</strong></p>
+                            <p><i class="fa-regular fa-clock text-[#BF360C] mr-1.5"></i> સવારે <strong>૧૦:૩૦ થી ૧૨:૩૦</strong> કલાકે</p>
+                        </div>
+                    </div>
+
+                    <!-- 7. ભોજન સમારંભ -->
+                    <div class="event-bhojan rounded-2xl p-4 text-center shadow-lg">
+                        <div class="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F9E29C] to-[#D4AF37] text-[#4A0404] font-serif-gu font-bold text-base mb-2 shadow">
+                            <i class="fa-solid fa-utensils text-xs mr-1.5 text-[#6B0F1A]"></i> ભોજન સમારંભ
+                        </div>
+                        <div class="space-y-1 text-[#FFF8E7] font-medium text-sm">
+                            <p><i class="fa-regular fa-calendar-days text-[#FFD700] mr-1.5"></i> ગુરુવાર, <strong>તા. ૨૫/૦૨/૨૦૨૭</strong></p>
+                            <p><i class="fa-regular fa-clock text-[#FFD700] mr-1.5"></i> બપોરે <strong>૧૨:૦૦</strong> કલાકે</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mosal Paksh Section -->
+            <section class="px-5 py-3 text-center">
+                <div class="lotus-divider mb-3 text-[#D4AF37]">
+                    <span class="font-serif-gu text-xl font-bold text-[#6B0F1A]">મોસાળ પક્ષ (સાવરકુંડલા)</span>
+                </div>
+                <div class="bg-[#FFFDF5] border border-[#D4AF37] rounded-2xl p-4 shadow-sm grid grid-cols-1 gap-1.5 text-[#4A0404] font-serif-gu font-bold text-[15px]">
+                    <p>શ્રી શરદભાઈ બોરીસાગર</p>
+                    <p>શ્રી રાજુભાઈ બોરીસાગર</p>
+                    <p>શ્રી મયુરભાઈ બોરીસાગર</p>
+                    <p>શ્રી પાર્થભાઈ બોરીસાગર</p>
+                </div>
+            </section>
+
+            <!-- Tahuko Card -->
+            <section class="px-5 py-3 text-center">
+                <div class="bg-gradient-to-br from-[#FFF8E7] via-[#F7EBD3] to-[#FFF8E7] border-2 border-dashed border-[#AA7C11] rounded-2xl p-5 shadow-inner">
+                    <div class="inline-block px-4 py-0.5 rounded-full bg-[#6B0F1A] text-[#F9E29C] font-serif-gu text-sm font-bold mb-3">
+                        -: મીઠો ટહુકો :-
+                    </div>
+                    <p class="font-serif-gu text-[15px] font-bold text-[#6B0F1A] leading-relaxed italic">
+                        “એક આંખમાં નિમંત્રણ, બીજી આંખમાં ઉમંગ ભરીને આપની રાહ નિહાળીશું... મારા ભાઈઓના જનોઈમાં જરૂર ને જરૂર આવજો હો ને!”
+                    </p>
+                    <p class="mt-3 text-xs sm:text-sm font-semibold text-[#4A0404]">
+                        <span class="text-[#AA7C11] font-bold">લિ.:</span> માહી, શ્રુતિ, પ્રજ્વલ, હરશિવ, દિવ્યમ, ઓમ, નિત્યા
+                    </p>
+                </div>
+            </section>
+
+            <!-- Venue & Home Address -->
+            <section class="px-5 py-4 text-center">
+                <div class="bg-[#F7EBD3] border border-[#D4AF37] rounded-2xl p-5 shadow-sm space-y-4">
+                    <div>
+                        <div class="w-11 h-11 mx-auto mb-2 rounded-full bg-[#6B0F1A] text-[#F9E29C] flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3 class="font-serif-gu text-lg font-bold text-[#6B0F1A] mb-1">શુભ સ્થળ</h3>
+                        <p class="text-[14px] font-bold text-[#4A0404] leading-snug">
+                            શ્રી રાજગોર બ્રાહ્મણ વિદ્યાર્થી ભુવન / બોર્ડિંગ,<br>
+                            કૃષ્ણ પ્લોટ, દેવળા ગેટ, સાવરકુંડલા.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-[#D4AF37]/50 pt-3">
+                        <h3 class="font-serif-gu text-base font-bold text-[#6B0F1A] mb-1">
+                            <i class="fa-solid fa-house text-[#AA7C11] mr-1"></i> નિવાસસ્થાન
+                        </h3>
+                        <p class="text-[13px] font-semibold text-[#4A0404] leading-snug">
+                            ગાયત્રી સોસાયટી, બ્લોક નં. ૮૩,<br>
+                            હાથસણી રોડ, સાવરકુંડલા.
+                        </p>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/Cv1BgBmqKvbKUb11A?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#6B0F1A] text-[#F9E29C] font-semibold text-sm shadow-md hover:bg-[#4A0404] transition-colors">
+                        <i class="fa-solid fa-map-location-dot text-[#D4AF37]"></i>
+                        Google Maps પર લોકેશન જુઓ
+                    </a>
+                </div>
+            </section>
+
+            <!-- Snehahin / Darshanabhilashi / Nimantrak -->
+            <section class="px-5 py-4 text-center">
+                <div class="lotus-divider mb-3 text-[#D4AF37]">
+                    <span class="font-serif-gu text-lg font-bold text-[#6B0F1A]">સ્નેહાધીન / દર્શનાભિલાષી અને નિમંત્રક</span>
+                </div>
+
+                <div class="bg-[#FFFDF5] border border-[#D4AF37]/80 rounded-2xl p-4 space-y-2.5 shadow-sm">
+                    <a href="tel:9427268092" class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFF8E7] hover:bg-[#F7EBD3] transition-colors border border-[#D4AF37]/40">
+                        <span class="font-serif-gu font-bold text-[#4A0404] text-[14px] text-left">શ્રી મુકેશભાઈ નાનજીભાઈ મહેતા</span>
+                        <span class="text-xs font-bold text-[#6B0F1A] bg-[#F9E29C] px-2.5 py-1 rounded-full shrink-0">
+                            <i class="fa-solid fa-phone mr-1"></i> ૯૪૨૭૨૬૮૦૯૨
+                        </span>
+                    </a>
+
+                    <a href="tel:9426405790" class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFF8E7] hover:bg-[#F7EBD3] transition-colors border border-[#D4AF37]/40">
+                        <span class="font-serif-gu font-bold text-[#4A0404] text-[14px] text-left">શ્રી કુલદીપભાઈ મુકેશભાઈ મહેતા</span>
+                        <span class="text-xs font-bold text-[#6B0F1A] bg-[#F9E29C] px-2.5 py-1 rounded-full shrink-0">
+                            <i class="fa-solid fa-phone mr-1"></i> ૯૪૨૬૪૦૫૭૯૦
+                        </span>
+                    </a>
+
+                    <a href="tel:9426051033" class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFF8E7] hover:bg-[#F7EBD3] transition-colors border border-[#D4AF37]/40">
+                        <span class="font-serif-gu font-bold text-[#4A0404] text-[14px] text-left">શ્રી રાજદીપભાઈ મુકેશભાઈ મહેતા</span>
+                        <span class="text-xs font-bold text-[#6B0F1A] bg-[#F9E29C] px-2.5 py-1 rounded-full shrink-0">
+                            <i class="fa-solid fa-phone mr-1"></i> ૯૪૨૬૦૫૧૦૩૩
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Closing Blessing Banner -->
+            <footer class="mt-3 mx-5 bg-gradient-to-r from-[#6B0F1A] via-[#801320] to-[#6B0F1A] text-[#F9E29C] rounded-2xl p-4 text-center border-2 border-[#D4AF37] shadow-md">
+                <p class="font-serif-gu text-base sm:text-lg font-semibold leading-snug">
+                    “આપની ઉપસ્થિતિ અમારે માટે આનંદ અને આશીર્વાદ સમાન રહેશે.”
+                </p>
+            </footer>
+
+        </article>
+    </main>
+
+    <!-- Floating Action Buttons (Replay Curtain & WhatsApp Share) -->
+    <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5">
+        <label for="open-invite-toggle" title="ફરીથી કર્ટેન જુઓ" class="w-12 h-12 rounded-full bg-[#6B0F1A] text-[#F9E29C] border-2 border-[#D4AF37] shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer">
+            <i class="fa-solid fa-rotate-right"></i>
+        </label>
+        <button id="whatsapp-btn" type="button" title="WhatsApp પર શેર કરો" class="w-12 h-12 rounded-full bg-[#25D366] text-white border-2 border-white shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-transform text-xl cursor-pointer">
+            <i class="fa-brands fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[10000] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <button type="button" onclick="closeLightbox(event, true)" aria-label="બંધ કરો" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-[#6B0F1A] text-[#F9E29C] border-2 border-[#D4AF37] flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-lg w-full text-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-2xl border-2 border-[#D4AF37] shadow-2xl mx-auto bg-[#2B0404]">
+            <p id="lightbox-caption" class="font-serif-gu text-[#F9E29C] text-lg font-bold mt-3"></p>
+        </div>
+    </div>
+
+    <!-- Clean, Error-Free JavaScript -->
+    <script>
+        (function() {
+            'use strict';
+
+            // 1. Live Countdown Timer to Feb 25, 2027 10:30 AM IST
+            const targetDate = new Date('February 25, 2027 10:30:00 GMT+0530').getTime();
+
+            function updateCountdown() {
+                const daysEl = document.getElementById('cd-days');
+                const hoursEl = document.getElementById('cd-hours');
+                const minutesEl = document.getElementById('cd-minutes');
+                const secondsEl = document.getElementById('cd-seconds');
+                if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+                const now = Date.now();
+                const distance = targetDate - now;
+
+                if (distance <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 2. WhatsApp Share Button
+            const whatsappBtn = document.getElementById('whatsapp-btn');
+            if (whatsappBtn) {
+                whatsappBtn.addEventListener('click', function() {
+                    const message = encodeURIComponent(
+                        "॥ શ્રી ગણેશાય નમઃ ॥\n" +
+                        "॥ ઉપનયન સંસ્કાર (યજ્ઞોપવીત) - સહર્ષ નિમંત્રણ ॥\n\n" +
+                        "ચિ. રિષભ તથા ચિ. નિશાંતના યજ્ઞોપવીત પ્રસંગે તથા ભોજન સમારંભમાં આપશ્રીને પધારવા અમારું ભાવભર્યું હાર્દિક આમંત્રણ છે.\n\n" +
+                        "📅 તા. ૨૫/૦૨/૨૦૨૭ (ગુરુવાર)\n" +
+                        "📍 શ્રી રાજગોર બ્રાહ્મણ વિદ્યાર્થી ભુવન / બોર્ડિંગ, કૃષ્ણ પ્લોટ, દેવળા ગેટ, સાવરકુંડલા.\n" +
+                        "🗺️ લોકેશન: https://maps.app.goo.gl/Cv1BgBmqKvbKUb11A?g_st=ac\n\n" +
+                        "સાદર નિમંત્રક: મહેતા પરિવાર"
+                    );
+                    window.open('https://wa.me/?text=' + message, '_blank');
+                });
+            }
+
+            // 3. Optional Floating Petals Animation (triggered when checkbox is checked)
+            const canvas = document.getElementById('petals-canvas');
+            const toggleCheckbox = document.getElementById('open-invite-toggle');
+            let petalsRunning = false;
+
+            if (canvas && canvas.getContext) {
+                const ctx = canvas.getContext('2d');
+                let width = canvas.width = window.innerWidth;
+                let height = canvas.height = window.innerHeight;
+                const colors = ['#E91E63', '#FF5722', '#FF9800', '#FFC107', '#C2185B'];
+                const petals = [];
+
+                window.addEventListener('resize', function() {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                });
+
+                for (let i = 0; i < 28; i++) {
+                    petals.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        size: 5 + Math.random() * 7,
+                        speedY: 0.7 + Math.random() * 1.2,
+                        speedX: (Math.random() - 0.5) * 0.7,
+                        angle: Math.random() * 360,
+                        spin: (Math.random() - 0.5) * 1.8,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        opacity: 0.5 + Math.random() * 0.4
+                    });
+                }
+
+                function drawPetals() {
+                    ctx.clearRect(0, 0, width, height);
+                    if (petalsRunning) {
+                        for (let i = 0; i < petals.length; i++) {
+                            const p = petals[i];
+                            p.y += p.speedY;
+                            p.x += p.speedX + Math.sin(p.y * 0.01) * 0.35;
+                            p.angle += p.spin;
+                            if (p.y > height + 20) {
+                                p.y = -20;
+                                p.x = Math.random() * width;
+                            }
+                            ctx.save();
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate((p.angle * Math.PI) / 180);
+                            ctx.globalAlpha = p.opacity;
+                            ctx.fillStyle = p.color;
+                            ctx.beginPath();
+                            ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        }
+                    }
+                    requestAnimationFrame(drawPetals);
+                }
+
+                if (toggleCheckbox) {
+                    toggleCheckbox.addEventListener('change', function() {
+                        petalsRunning = toggleCheckbox.checked;
+                    });
+                }
+
+                window.onload = function() {
+                    drawPetals();
+                };
+            }
+        })();
+
+        // 4. SVG Placeholder Fallback for Fixed Photo Gallery
+        function applySvgFallback(imgEl, labelText) {
+            if (!imgEl || imgEl.dataset.fallbackDone) return;
+            imgEl.dataset.fallbackDone = 'true';
+            const svg =
+                '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">' +
+                '<rect width="400" height="500" fill="#6B0F1A"/>' +
+                '<rect x="16" y="16" width="368" height="468" rx="18" fill="none" stroke="#D4AF37" stroke-width="4"/>' +
+                '<circle cx="200" cy="195" r="52" fill="#4A0404" stroke="#D4AF37" stroke-width="3"/>' +
+                '<path d="M160 295 C160 250, 240 250, 240 295" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>' +
+                '<text x="200" y="365" fill="#F9E29C" font-size="24" font-family="sans-serif" font-weight="bold" text-anchor="middle">' + labelText + '</text>' +
+                '<text x="200" y="400" fill="#D4AF37" font-size="14" font-family="sans-serif" text-anchor="middle">ફોટો લોડ થઈ શક્યો નથી</text>' +
+                '</svg>';
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // 5. Lightbox Modal Functions
+        function openLightbox(imgId, caption) {
+            const srcImg = document.getElementById(imgId);
+            const modal = document.getElementById('lightbox-modal');
+            const lbImg = document.getElementById('lightbox-img');
+            const lbCap = document.getElementById('lightbox-caption');
+            if (!srcImg || !modal || !lbImg || !lbCap) return;
+            lbImg.src = srcImg.src;
+            lbCap.textContent = caption;
+            modal.classList.add('active');
+        }
+
+        function closeLightbox(event, force) {
+            const modal = document.getElementById('lightbox-modal');
+            if (!modal) return;
+            if (force || (event && event.target === modal)) {
+                modal.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
